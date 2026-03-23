@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Funnel PRO 💰</title>
+<style>
+body {margin:0;font-family:Arial;background:#020617;color:#fff;text-align:center;}
+.hero {padding:60px 20px;}
+.btn {background:#38bdf8;color:#000;padding:15px 25px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;margin:10px;}
+#popup {position:fixed;top:0;left:0;right:0;bottom:0;background:black;display:flex;align-items:center;justify-content:center;z-index:999;}
+.box {background:#0f172a;padding:30px;border-radius:12px;max-width:320px;}
+input {padding:12px;width:90%;margin-top:10px;border-radius:6px;border:none;}
+.small {font-size:12px;color:#aaa;margin-top:10px;}
+#whatsappBtn {
+ position:fixed;
+ bottom:20px;
+ left:20px;
+ background:#25D366;
+ color:#000;
+ padding:15px;
+ border-radius:50%;
+ text-decoration:none;
+ font-weight:bold;
+}
+</style>
+</head>
+<body><!-- EMAIL CAPTURE (Mailchimp/Systeme.io ready) --><div id="popup">
+  <div class="box">
+    <h2>💰 Unlock Secret Method</h2>
+    <p>Enter your email to get access</p><!-- Replace action URL with your Mailchimp/Systeme.io form -->
+<form action="https://YOUR_EMAIL_TOOL_URL" method="POST">
+  <input type="email" name="email" placeholder="Enter your email" required>
+  <br>
+  <button type="submit" class="btn">Unlock Now</button>
+</form>
+
+<div class="small">Limited access ⏳</div>
+
+  </div>
+</div><div class="hero">
+  <h1>Watch → Click → Earn Daily 💸</h1>
+  <p>This funnel is making people money every day</p><a href="https://youtube.com/@darktalesjuba?si=3G5GdhIAY10zlf_p&aff=320" class="btn">🎬 Watch Story</a> <a id="mainCTA" href="#" class="btn">💸 Start Earning</a>
+
+</div><!-- LIVE PROOF --><div>
+  <h2>🔥 Live Earnings</h2>
+  <p id="live"></p>
+</div><!-- EXTRA CTA --><div class="hero">
+  <h2>People are joining fast</h2>
+  <a id="cta2" href="#" class="btn">Join Now</a>
+</div><!-- WHATSAPP FUNNEL --><a id="whatsappBtn" href="https://wa.me/YOUR_NUMBER?text=I%20want%20to%20learn%20how%20to%20earn" target="_blank">💬</a>
+
+<script>
+// CPA ROTATION
+const offers = [
+  "https://bwredir.com/2OsP?p=%2Fregistration%2F&s1=",
+  "https://bwredir.com/2OsP?p=%2Fregistration%2F&s1=",
+  "https://bwredir.com/2OsP?p=%2Fregistration%2F&s1="
+];
+
+const selectedOffer = offers[Math.floor(Math.random() * offers.length)];
+document.getElementById("mainCTA").href = selectedOffer;
+document.getElementById("cta2").href = selectedOffer;
+
+// TRACKING CLICKS
+let clicks = localStorage.getItem("clicks") || 0;
+document.getElementById("mainCTA").addEventListener("click", ()=>{
+  clicks++;
+  localStorage.setItem("clicks", clicks);
+  console.log("Total clicks:", clicks);
+});
+
+// FAKE LIVE EARNINGS
+const names = ["John","Mary","Alex","Daniel","Sarah","James","Michael","David"];
+setInterval(()=>{
+  const name = names[Math.floor(Math.random()*names.length)];
+  const amount = Math.floor(Math.random()*50)+10;
+  document.getElementById("live").innerText = name + " just earned $" + amount;
+},2000);
+
+// AUTO REDIRECT
+setTimeout(()=>{
+  window.location.href = selectedOffer;
+},15000);
+</script></body>
+</html>
